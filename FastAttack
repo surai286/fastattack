@@ -50,7 +50,7 @@ local KillTrap = {
 }
 
 function KillTrap:Process(enemy)
-    local hum = enemy:FindFirstChild("Humanoid")
+    local hum = enemy:FindFirstChildWhichIsA("Humanoid")
     if not hum then 
         if self.LockedTargets[enemy] then
             self.LockedTargets[enemy] = nil
@@ -119,7 +119,7 @@ local function GetClosestEnemy()
         for _, enemy in ipairs(folder:GetChildren()) do
             if enemy:IsA("Model") and enemy ~= character then
                 local root = enemy:FindFirstChild("HumanoidRootPart")
-                local hum = enemy:FindFirstChild("Humanoid")
+                local hum = enemy:FindFirstChildWhichIsA("Humanoid")
                 if root and hum and hum.Health > 0 then
                     local dist = (rootPart.Position - root.Position).Magnitude
                     if dist <= 6000 then
@@ -317,7 +317,7 @@ function FastAttack.new()
 end
 
 function FastAttack:IsEntityAlive(entity)
-    local humanoid = entity and entity:FindFirstChild("Humanoid")
+    local humanoid = entity and entity:FindFirstChildWhichIsA("Humanoid")
     return humanoid and humanoid.Health > 0
 end
 
@@ -498,7 +498,7 @@ function FastAttack:Attack()
     if not Character then return end
     ---------
     
-    local Humanoid = Character:FindFirstChild("Humanoid")
+    local Humanoid = Character:FindFirstChildWhichIsA("Humanoid")
     if not Humanoid then return end
     
     ---------
